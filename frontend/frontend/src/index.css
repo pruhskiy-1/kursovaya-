@@ -1,0 +1,221 @@
+/* Базовые настройки на весь экран */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #0a0a0a;
+}
+
+body {
+  margin: 0;
+  background-color: #0a0a0a;
+  color: white;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.app-container { width: 100%; }
+
+.navbar {
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  background: #000;
+  border-bottom: 1px solid #222;
+}
+
+.logo {
+  color: #f50d1a;
+  font-size: 26px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+/* Главный лейаут: контент слева, сайдбар справа */
+.main-layout {
+  display: flex;
+  padding: 30px 50px;
+  gap: 40px;
+}
+
+.content-area { flex: 1; }
+
+.sidebar {
+  width: 300px;
+  background: #141414;
+  padding: 25px;
+  border-radius: 16px;
+  height: fit-content;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+
+/* Поиск на всю ширину контентной области */
+.search-container input {
+  width: 100%;
+  padding: 20px 30px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  color: white;
+  font-size: 18px;
+  margin-bottom: 50px;
+  box-sizing: border-box;
+}
+
+.movie-card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  height: 100%;
+  cursor: pointer;
+}
+
+.movie-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 25px rgba(245, 13, 26, 0.4);
+  z-index: 2;
+}
+.movie-card .image-container {
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+}
+.movie-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.movie-card .info { padding: 15px; }
+.movie-card .cat { color: #f50d1a; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+.movie-card .title { font-size: 18px; font-weight: bold; margin-top: 5px; }
+
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.tag { background: #2a2a2a; padding: 10px 15px; border-radius: 8px; cursor: pointer; }
+.tag:hover { background: #f50d1a; }
+
+.actions { display: flex; gap: 15px; margin-top: 25px; }
+
+.btn-watch {
+  padding: 14px 28px;
+  background: #f50d1a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-watch:hover { background: #ff1f2d; transform: translateY(-2px); }
+
+.btn-later {
+  padding: 14px 28px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1px solid #444;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-later:hover { background: rgba(255,255,255,0.2); }
+.btn-later.added { background: white; color: black; border-color: white; }
+
+.search-container input {
+  width: 100%;
+  padding: 18px 25px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  color: white;
+  font-size: 18px;
+  margin-bottom: 40px;
+}
+/* ... старые стили ... */
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.clear-btn {
+  position: absolute;
+  right: 15px;
+  background: #333;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.tag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tag {
+  background: #1a1a1a;
+  padding: 12px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #ccc;
+}
+
+.tag:hover {
+  background: #333;
+  color: white;
+}
+
+.tag.active {
+  background: #f50d1a;
+  color: white;
+  font-weight: bold;
+}
+
+.tag.reset {
+  margin-top: 10px;
+  background: transparent;
+  border: 1px dashed #444;
+  text-align: center;
+}
+
+/* Бейдж жанра на странице фильма */
+.genre-badge {
+  display: inline-block;
+  background: rgba(245, 13, 26, 0.1);
+  color: #f50d1a;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 13px;
+  border: 1px solid #f50d1a;
+  margin-bottom: 20px;
+}
+
+.description {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #bbb;
+  margin-bottom: 30px;
+  max-width: 800px;
+}
+
+.detail-poster {
+  width: 350px;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.6);
+}
